@@ -12,10 +12,17 @@ dependencies = [
     "uvicorn>=0.54.0",
     "mypy>=2.4.1",
     "flake8>=7.4.1",
+    "typing-extensions>=4.0",
 ]
 requires-python = "==3.10.*"
 readme = "README.md"
 license = { text = "MIT" }
+
+[dependency-groups]
+test = ["pytest", "httpx"]
+
+[tool.uv]
+default-groups = ["test"]
 
 [build-system]
 requires = ["pdm-backend"]
