@@ -1,0 +1,993 @@
+{
+  "schemaVersion": 3,
+  "sessionId": "devops-lab05-theory",
+  "topic": "Теория методички лабораторной работы 5 по DevOps",
+  "goal": "Понимать всю теорию методички и отвечать на вопросы защиты",
+  "phase": "review",
+  "mode": "guided",
+  "route": [
+    "Shell-скрипты: назначение, все примеры применения, выбор языка, source и отдельный процесс.",
+    "Make: назначение, структура Makefile, комментарии, цель, зависимости и рецепт.",
+    "Переменные Make: =, :=, +=, ?=, !=; раскрытие, $(...) и ${...}; аргументы команды, окружение и -e.",
+    "Автоматические переменные и все функции из таблицы методички.",
+    "Выполнение рецептов: TAB, отдельная оболочка для каждой строки, cd, префиксы @, -, + и make -n.",
+    "Правила и сборка: файловые цели, даты изменения, инкрементность, order-only, .PHONY, стандартные цели, шаблоны %, независимые цели с общим рецептом.",
+    "Составной и условный Makefile: include, -include, ifeq, ifdef, else, endif.",
+    "Демоны и systemd: службы, виды юнитов, target и timer, включение и запуск, oneshot, сохранение активного состояния, журналы.",
+    "Итоговая защита: все контрольные вопросы и вопросы по любому разделу; связь с Makefile, лаунчером и watcher лабораторной."
+  ],
+  "secured": [
+    "source выполняет команды в текущей оболочке, поэтому cd меняет её каталог",
+    "Успешный exec с программой заменяет программу текущего процесса; последующие строки скрипта не выполняются.",
+    "exec обрабатывается Bash, execve обращается к ядру для замены программы текущего процесса.",
+    "Shell-скрипт автоматизирует последовательность действий: резервное копирование и очистка старых файлов.",
+    "Для выборочной пересборки нужны сведения об изменениях файлов и зависимых результатах.",
+    "Изменение utils.c требует обновить utils.o и app; актуальный main.o используется повторно.",
+    "Без явно указанной цели Make выбирает первую обычную цель; all не имеет приоритета по имени.",
+    "= откладывает раскрытие ссылок до использования, := раскрывает правую часть при присваивании.",
+    "?= не меняет определённую пустую переменную; += дополняет значение.",
+    "$^ удаляет повторы зависимостей с сохранением порядка первых вхождений.",
+    "Различает $^ без повторов, $+ с повторами и $? по времени изменения относительно цели.",
+    "В правиле build/%.o: src/%.c для build/utils.o основа $* равна utils, $< равна src/utils.c, $@ равна build/utils.o.",
+    "Различает зависимости до и после |; $| содержит build cache.",
+    "Изменение времени order-only каталога build не вызывает пересборку актуального main.o.",
+    "Объясняет назначение Make, отсутствие/неактуальность файловой цели и выбор первой подходящей цели.",
+    "Воспроизводит пять операторов присваивания Make и различает пустую и неопределённую переменную.",
+    "Различает $? и $*; исключает order-only зависимости из $^.",
+    "$(DIR) и ${DIR} равнозначны; $DIR раскрывается как $D и текст IR.",
+    "Называет и объясняет три применения shell-скриптов: очистка, резервное копирование, сборка и установка.",
+    "source выполняет activate в текущем процессе оболочки.",
+    "Называет назначение Make и все пять элементов верхнего уровня Makefile из методички.",
+    "Знает # для комментария и отличие Make от Bash в допустимости пробелов вокруг =.",
+    "Повторно верно определяет значения для = и := и называет оба типа присваивания.",
+    "Повторно правильно объясняет ?=, +=, != и определённую пустую переменную.",
+    "Правильно подставляет все семь автоматических переменных в смешанном примере.",
+    "Повторно правильно объясняет односимвольное имя после $ и равнозначность $(FILE)/${FILE}.",
+    "wildcard возвращает пустую строку при отсутствии совпадений и не создаёт файлы.",
+    "Различает результат замены подстроки subst и замены слов по шаблону patsubst.",
+    "Применяет patsubst к путям, правильно выделяет основу % и сохраняет несовпавшие слова.",
+    "basename удаляет только последнее расширение с сохранением каталога; notdir удаляет каталог.",
+    "join склеивает слова попарно и сохраняет непарный остаток.",
+    "Различает filter/filter-out и знает, что фильтрация слов не проверяет существование файлов.",
+    "Правильно применяет sort с удалением повторов и word/words/firstword/lastword к исходному списку.",
+    "shell возвращает вывод команды; := сохраняет этот результат в переменной.",
+    "Различает приоритет Makefile, окружения с -e и аргумента команды Make.",
+    "Называет четыре применения из методички: окружение, проверка среды, сборка/пакеты, лаунчеры.",
+    "Повторно воспроизводит назначение Make и пять элементов Makefile.",
+    "Уверенно различает пять операторов присваивания и пустую определённую переменную.",
+    "Повторно без ошибок объясняет и подставляет все семь автоматических переменных.",
+    "После коррекции верно заменяет совпавшее слово и оставляет несовпавшее в patsubst.",
+    "Без ошибок применяет dir/notdir/suffix/basename и join в накопительной защите.",
+    "Повторно верно применяет filter-out, sort, word, words, firstword и lastword.",
+    "Верно сочетает результат shell с двумя видами скобок и односимвольным раскрытием без скобок.",
+    "Повторно правильно определяет приоритет аргумента, Makefile, окружения и доступность окружения без -e.",
+    "Объединённые команды одной строки используют одну оболочку и общий текущий каталог.",
+    "Различает @, игнорирование ошибки через - и принудительное выполнение + при make -n.",
+    "Понимает конфликт цели clean с одноимённым файлом и действие .PHONY.",
+    "Различает clean/uninstall/dist и знает, что all не получает приоритета по имени.",
+    "Понимает независимость целей с общим рецептом при обычном двоеточии.",
+    "Называет три применения shell-скриптов из методички и объясняет source через текущую оболочку.",
+    "Называет назначение, структуру Makefile и условия обновления файловой цели.",
+    "Правильно применяет все пять операторов в смешанном примере.",
+    "Устойчиво правильно определяет все семь автоматических переменных.",
+    "Верно сочетает wildcard, filter, filter-out и patsubst, различает файлы и текст.",
+    "Повторно без ошибок применяет функции путей и join.",
+    "Устойчиво правильно вычисляет sort/word/words/firstword/lastword.",
+    "Верно совмещает shell, формы обращения и приоритет источников переменных.",
+    "Уверенно объясняет TAB и независимые процессы оболочки для строк рецепта.",
+    "Правильно объясняет @ и -, понимает исключение + при make -n.",
+    "Различает фантомные цели и назначение clean/uninstall/dist.",
+    "Различает первую цель по умолчанию, all и независимые множественные цели.",
+    "Различает обязательное include и необязательное -include; сочетает отсутствие файла с ?=.",
+    "Правильно выбирает ветви ifeq и относит обработку условия к Make.",
+    "Различает непустое DEBUG=0 и пустое DEBUG= в ifdef.",
+    "Уверенно воспроизводит основы shell/source и назначение/структуру Make.",
+    "Повторно правильно применяет пять присваиваний и равнозначные формы обращения.",
+    "Исправил расширение первой зависимости и термин order-only.",
+    "Повторно верно применяет wildcard/filter/patsubst/basename.",
+    "Уверенно применяет функции списков, join и subst в накопительной проверке.",
+    "Устойчиво определяет приоритеты окружения/Makefile/аргументов совместно с shell.",
+    "Уверенно объясняет отдельные оболочки строк, &&, префиксы и dry-run.",
+    "Устойчиво различает фантомные/стандартные цели и независимые множественные цели.",
+    "Уверенно объясняет include/-include, необязательный файл и сохранение заданной в нём переменной.",
+    "Правильно выбирает ветви ifeq/ifdef, включая DEBUG=0 и пустое DEBUG, и относит условия к Make.",
+    "Различает долгоживущий демон и одноразовую службу, понимает штатное завершение конечной задачи.",
+    "Различает service как описание службы, timer как временной триггер и target как общее состояние/группировку.",
+    "Различает настройку включения enable и немедленный запуск enable --now.",
+    "Выбирает активацию timer для расписания и правильно задаёт Unit= для другой службы.",
+    "Понимает сохранение active без процесса при RemainAfterExit=yes и отсутствие повторного запуска активной службы таймером.",
+    "Различает path/mount/socket по назначению.",
+    "В итоговой проверке воспроизводит назначение shell/source и Make, структуру Makefile с одной оговоркой.",
+    "В итоговой проверке верно применяет присваивания, формы обращения и приоритет окружения с -e.",
+    "В итоговой защите правильно определяет все семь автоматических переменных.",
+    "В итоговой проверке верно применяет поиск, фильтры, замены и basename.",
+    "В итоговой проверке без ошибок использует функции путей, join и списков.",
+    "В итоговой защите верно объясняет выполнение строк, префиксы, .PHONY и цель по умолчанию.",
+    "В итоговой защите правильно выбирает включения и ветви условий, включая непустое DEBUG=0.",
+    "Различает демонов, одноразовые службы и назначение service/timer/target.",
+    "Объясняет назначение systemd и различает start, enable и enable --now.",
+    "Правильно записывает включение таймера с немедленной активацией.",
+    "После исправления различает завершённый процесс и сохраняемое активное состояние юнита.",
+    "Повторно верно определяет отсутствие процесса и отсутствие повторной активации при RemainAfterExit=yes.",
+    "В новом круге верно вычисляет =/:= и ?= для определённой пустой переменной.",
+    "Точно записывает Unit= и включение таймера с --now; понимает отсутствие немедленного старта без флага.",
+    "Переносит автоматические переменные на шаблон отчётов и CSV."
+  ],
+  "gaps": [
+    "Разница между source и запуском bash: текущая оболочка и отдельный процесс, изменение окружения."
+  ],
+  "evidence": {
+    "shell-source-child-process": {
+      "attempts": 4,
+      "successes": 2,
+      "consecutiveSuccesses": 2,
+      "dimensions": {
+        "application": "demonstrated",
+        "recall": "demonstrated"
+      },
+      "lastFormat": "free-recall",
+      "lastOutcome": "accurate",
+      "hintUsed": false,
+      "transferPassed": false,
+      "lastAttemptAt": "2026-12-03T17:13:39.465Z",
+      "reviewAfter": "2026-12-06T17:13:39.465Z",
+      "lastSuccessfulRetrieval": "2026-12-03T17:13:39.465Z"
+    },
+    "bash-exec-process-replacement": {
+      "attempts": 1,
+      "successes": 1,
+      "consecutiveSuccesses": 1,
+      "dimensions": {
+        "application": "demonstrated"
+      },
+      "lastFormat": "prediction",
+      "lastOutcome": "accurate",
+      "hintUsed": false,
+      "transferPassed": false,
+      "lastAttemptAt": "2026-12-03T14:10:37.423Z",
+      "lastSuccessfulRetrieval": "2026-12-03T14:10:37.423Z",
+      "reviewAfter": "2026-12-04T14:10:37.423Z"
+    },
+    "exec-versus-execve": {
+      "attempts": 2,
+      "successes": 1,
+      "consecutiveSuccesses": 1,
+      "dimensions": {
+        "recall": "demonstrated"
+      },
+      "lastFormat": "free-recall",
+      "lastOutcome": "accurate",
+      "hintUsed": false,
+      "transferPassed": false,
+      "lastAttemptAt": "2026-12-03T14:18:53.155Z",
+      "reviewAfter": "2026-12-04T14:18:53.156Z",
+      "lastSuccessfulRetrieval": "2026-12-03T14:18:53.156Z"
+    },
+    "shell-automation-use-cases": {
+      "attempts": 4,
+      "successes": 3,
+      "consecutiveSuccesses": 2,
+      "dimensions": {
+        "recall": "demonstrated"
+      },
+      "lastFormat": "free-recall",
+      "lastOutcome": "accurate",
+      "hintUsed": false,
+      "transferPassed": false,
+      "lastAttemptAt": "2026-12-03T17:56:52.599Z",
+      "lastSuccessfulRetrieval": "2026-12-03T17:56:52.599Z",
+      "reviewAfter": "2026-12-06T17:56:52.599Z"
+    },
+    "build-dependency-purpose": {
+      "attempts": 1,
+      "successes": 1,
+      "consecutiveSuccesses": 1,
+      "dimensions": {
+        "recall": "demonstrated"
+      },
+      "lastFormat": "free-recall",
+      "lastOutcome": "accurate",
+      "hintUsed": false,
+      "transferPassed": false,
+      "lastAttemptAt": "2026-12-03T14:24:34.783Z",
+      "lastSuccessfulRetrieval": "2026-12-03T14:24:34.783Z",
+      "reviewAfter": "2026-12-04T14:24:34.783Z"
+    },
+    "make-incremental-dependency-chain": {
+      "attempts": 1,
+      "successes": 1,
+      "consecutiveSuccesses": 1,
+      "dimensions": {
+        "application": "demonstrated"
+      },
+      "lastFormat": "prediction",
+      "lastOutcome": "accurate",
+      "hintUsed": false,
+      "transferPassed": false,
+      "lastAttemptAt": "2026-12-03T14:29:38.727Z",
+      "lastSuccessfulRetrieval": "2026-12-03T14:29:38.727Z",
+      "reviewAfter": "2026-12-04T14:29:38.727Z"
+    },
+    "make-default-goal": {
+      "attempts": 1,
+      "successes": 1,
+      "consecutiveSuccesses": 1,
+      "dimensions": {
+        "application": "demonstrated"
+      },
+      "lastFormat": "prediction",
+      "lastOutcome": "accurate",
+      "hintUsed": false,
+      "transferPassed": false,
+      "lastAttemptAt": "2026-12-03T14:32:07.746Z",
+      "lastSuccessfulRetrieval": "2026-12-03T14:32:07.746Z",
+      "reviewAfter": "2026-12-04T14:32:07.746Z"
+    },
+    "make-variable-expansion-timing": {
+      "attempts": 2,
+      "successes": 2,
+      "consecutiveSuccesses": 2,
+      "dimensions": {
+        "application": "demonstrated"
+      },
+      "lastFormat": "prediction",
+      "lastOutcome": "accurate",
+      "hintUsed": false,
+      "transferPassed": false,
+      "lastAttemptAt": "2026-12-03T17:16:54.887Z",
+      "lastSuccessfulRetrieval": "2026-12-03T17:16:54.887Z",
+      "reviewAfter": "2026-12-06T17:16:54.887Z"
+    },
+    "make-conditional-append-assignment": {
+      "attempts": 1,
+      "successes": 1,
+      "consecutiveSuccesses": 1,
+      "dimensions": {
+        "application": "demonstrated"
+      },
+      "lastFormat": "prediction",
+      "lastOutcome": "accurate",
+      "hintUsed": false,
+      "transferPassed": false,
+      "lastAttemptAt": "2026-12-03T14:53:36.907Z",
+      "lastSuccessfulRetrieval": "2026-12-03T14:53:36.907Z",
+      "reviewAfter": "2026-12-04T14:53:36.907Z"
+    },
+    "make-automatic-basic-variables": {
+      "attempts": 3,
+      "successes": 1,
+      "consecutiveSuccesses": 1,
+      "dimensions": {
+        "application": "demonstrated"
+      },
+      "lastFormat": "prediction",
+      "lastOutcome": "accurate",
+      "hintUsed": false,
+      "transferPassed": false,
+      "lastAttemptAt": "2026-12-03T16:27:58.495Z",
+      "reviewAfter": "2026-12-04T16:27:58.495Z",
+      "lastSuccessfulRetrieval": "2026-12-03T16:27:58.495Z"
+    },
+    "make-automatic-all-versus-newer": {
+      "attempts": 1,
+      "successes": 1,
+      "consecutiveSuccesses": 1,
+      "dimensions": {
+        "application": "demonstrated"
+      },
+      "lastFormat": "prediction",
+      "lastOutcome": "accurate",
+      "hintUsed": false,
+      "transferPassed": false,
+      "lastAttemptAt": "2026-12-03T16:29:45.170Z",
+      "lastSuccessfulRetrieval": "2026-12-03T16:29:45.170Z",
+      "reviewAfter": "2026-12-04T16:29:45.170Z"
+    },
+    "make-pattern-stem": {
+      "attempts": 1,
+      "successes": 1,
+      "consecutiveSuccesses": 1,
+      "dimensions": {
+        "application": "demonstrated"
+      },
+      "lastFormat": "prediction",
+      "lastOutcome": "accurate",
+      "hintUsed": false,
+      "transferPassed": false,
+      "lastAttemptAt": "2026-12-03T16:40:52.357Z",
+      "lastSuccessfulRetrieval": "2026-12-03T16:40:52.357Z",
+      "reviewAfter": "2026-12-04T16:40:52.357Z"
+    },
+    "make-order-only-syntax": {
+      "attempts": 1,
+      "successes": 1,
+      "consecutiveSuccesses": 1,
+      "dimensions": {
+        "recall": "demonstrated"
+      },
+      "lastFormat": "free-recall",
+      "lastOutcome": "accurate",
+      "hintUsed": false,
+      "transferPassed": false,
+      "lastAttemptAt": "2026-12-03T16:46:19.980Z",
+      "lastSuccessfulRetrieval": "2026-12-03T16:46:19.980Z",
+      "reviewAfter": "2026-12-04T16:46:19.980Z"
+    },
+    "make-order-only-behavior": {
+      "attempts": 1,
+      "successes": 1,
+      "consecutiveSuccesses": 1,
+      "dimensions": {
+        "application": "demonstrated"
+      },
+      "lastFormat": "prediction",
+      "lastOutcome": "accurate",
+      "hintUsed": false,
+      "transferPassed": false,
+      "lastAttemptAt": "2026-12-03T16:47:09.485Z",
+      "lastSuccessfulRetrieval": "2026-12-03T16:47:09.485Z",
+      "reviewAfter": "2026-12-04T16:47:09.485Z"
+    },
+    "shell-process-review": {
+      "attempts": 1,
+      "successes": 0,
+      "consecutiveSuccesses": 0,
+      "dimensions": {
+        "recall": "needs-work"
+      },
+      "lastFormat": "free-recall",
+      "lastOutcome": "needs-repair",
+      "hintUsed": false,
+      "transferPassed": false,
+      "lastAttemptAt": "2026-12-03T16:53:18.671Z",
+      "reviewAfter": "2026-12-04T16:53:18.671Z"
+    },
+    "make-core-review": {
+      "attempts": 2,
+      "successes": 2,
+      "consecutiveSuccesses": 2,
+      "dimensions": {
+        "recall": "demonstrated"
+      },
+      "lastFormat": "free-recall",
+      "lastOutcome": "accurate",
+      "hintUsed": false,
+      "transferPassed": false,
+      "lastAttemptAt": "2026-12-03T19:29:18.109Z",
+      "lastSuccessfulRetrieval": "2026-12-03T19:29:18.109Z",
+      "reviewAfter": "2026-12-06T19:29:18.109Z"
+    },
+    "make-assignment-review": {
+      "attempts": 7,
+      "successes": 7,
+      "consecutiveSuccesses": 7,
+      "dimensions": {
+        "recall": "demonstrated",
+        "application": "demonstrated"
+      },
+      "lastFormat": "prediction",
+      "lastOutcome": "accurate",
+      "hintUsed": false,
+      "transferPassed": false,
+      "lastAttemptAt": "2026-12-04T09:36:32.074Z",
+      "lastSuccessfulRetrieval": "2026-12-04T09:36:32.074Z",
+      "reviewAfter": "2027-01-03T09:36:32.074Z"
+    },
+    "make-automatic-mixed-review": {
+      "attempts": 9,
+      "successes": 7,
+      "consecutiveSuccesses": 3,
+      "dimensions": {
+        "application": "demonstrated"
+      },
+      "lastFormat": "prediction",
+      "lastOutcome": "accurate",
+      "hintUsed": false,
+      "transferPassed": false,
+      "lastAttemptAt": "2026-12-04T09:39:55.392Z",
+      "reviewAfter": "2026-12-11T09:39:55.392Z",
+      "lastSuccessfulRetrieval": "2026-12-04T09:39:55.392Z"
+    },
+    "make-variable-reference-brackets": {
+      "attempts": 2,
+      "successes": 2,
+      "consecutiveSuccesses": 2,
+      "dimensions": {
+        "application": "demonstrated"
+      },
+      "lastFormat": "prediction",
+      "lastOutcome": "accurate",
+      "hintUsed": false,
+      "transferPassed": false,
+      "lastAttemptAt": "2026-12-03T17:24:04.348Z",
+      "lastSuccessfulRetrieval": "2026-12-03T17:24:04.348Z",
+      "reviewAfter": "2026-12-06T17:24:04.348Z"
+    },
+    "make-structure": {
+      "attempts": 2,
+      "successes": 2,
+      "consecutiveSuccesses": 2,
+      "dimensions": {
+        "recall": "demonstrated"
+      },
+      "lastFormat": "free-recall",
+      "lastOutcome": "accurate",
+      "hintUsed": false,
+      "transferPassed": false,
+      "lastAttemptAt": "2026-12-03T17:58:46.980Z",
+      "lastSuccessfulRetrieval": "2026-12-03T17:58:46.980Z",
+      "reviewAfter": "2026-12-06T17:58:46.980Z"
+    },
+    "make-comments-assignment-spacing": {
+      "attempts": 1,
+      "successes": 1,
+      "consecutiveSuccesses": 1,
+      "dimensions": {
+        "recall": "demonstrated"
+      },
+      "lastFormat": "free-recall",
+      "lastOutcome": "accurate",
+      "hintUsed": false,
+      "transferPassed": false,
+      "lastAttemptAt": "2026-12-03T17:15:44.124Z",
+      "lastSuccessfulRetrieval": "2026-12-03T17:15:44.124Z",
+      "reviewAfter": "2026-12-04T17:15:44.124Z"
+    },
+    "make-wildcard": {
+      "attempts": 2,
+      "successes": 1,
+      "consecutiveSuccesses": 1,
+      "dimensions": {
+        "application": "demonstrated"
+      },
+      "lastFormat": "prediction",
+      "lastOutcome": "accurate",
+      "hintUsed": false,
+      "transferPassed": false,
+      "lastAttemptAt": "2026-12-03T17:34:50.494Z",
+      "reviewAfter": "2026-12-04T17:34:50.494Z",
+      "lastSuccessfulRetrieval": "2026-12-03T17:34:50.494Z"
+    },
+    "make-subst-patsubst": {
+      "attempts": 3,
+      "successes": 3,
+      "consecutiveSuccesses": 3,
+      "dimensions": {
+        "application": "demonstrated"
+      },
+      "lastFormat": "prediction",
+      "lastOutcome": "accurate",
+      "hintUsed": false,
+      "transferPassed": false,
+      "lastAttemptAt": "2026-12-03T18:07:27.671Z",
+      "lastSuccessfulRetrieval": "2026-12-03T18:07:27.671Z",
+      "reviewAfter": "2026-12-10T18:07:27.671Z"
+    },
+    "make-path-functions": {
+      "attempts": 2,
+      "successes": 1,
+      "consecutiveSuccesses": 1,
+      "dimensions": {
+        "application": "demonstrated"
+      },
+      "lastFormat": "prediction",
+      "lastOutcome": "accurate",
+      "hintUsed": false,
+      "transferPassed": false,
+      "lastAttemptAt": "2026-12-03T17:42:44.931Z",
+      "reviewAfter": "2026-12-04T17:42:44.931Z",
+      "lastSuccessfulRetrieval": "2026-12-03T17:42:44.931Z"
+    },
+    "make-join": {
+      "attempts": 1,
+      "successes": 1,
+      "consecutiveSuccesses": 1,
+      "dimensions": {
+        "application": "demonstrated"
+      },
+      "lastFormat": "prediction",
+      "lastOutcome": "accurate",
+      "hintUsed": false,
+      "transferPassed": false,
+      "lastAttemptAt": "2026-12-03T17:43:45.649Z",
+      "lastSuccessfulRetrieval": "2026-12-03T17:43:45.649Z",
+      "reviewAfter": "2026-12-04T17:43:45.649Z"
+    },
+    "make-filter": {
+      "attempts": 1,
+      "successes": 1,
+      "consecutiveSuccesses": 1,
+      "dimensions": {
+        "application": "demonstrated"
+      },
+      "lastFormat": "prediction",
+      "lastOutcome": "accurate",
+      "hintUsed": false,
+      "transferPassed": false,
+      "lastAttemptAt": "2026-12-03T17:46:31.888Z",
+      "lastSuccessfulRetrieval": "2026-12-03T17:46:31.888Z",
+      "reviewAfter": "2026-12-04T17:46:31.888Z"
+    },
+    "make-list-functions": {
+      "attempts": 4,
+      "successes": 4,
+      "consecutiveSuccesses": 4,
+      "dimensions": {
+        "application": "demonstrated"
+      },
+      "lastFormat": "prediction",
+      "lastOutcome": "accurate",
+      "hintUsed": false,
+      "transferPassed": false,
+      "lastAttemptAt": "2026-12-03T20:19:05.439Z",
+      "lastSuccessfulRetrieval": "2026-12-03T20:19:05.439Z",
+      "reviewAfter": "2026-12-17T20:19:05.439Z"
+    },
+    "make-shell-function": {
+      "attempts": 2,
+      "successes": 1,
+      "consecutiveSuccesses": 1,
+      "dimensions": {
+        "application": "demonstrated"
+      },
+      "lastFormat": "prediction",
+      "lastOutcome": "accurate",
+      "hintUsed": false,
+      "transferPassed": false,
+      "lastAttemptAt": "2026-12-03T17:51:46.998Z",
+      "reviewAfter": "2026-12-04T17:51:46.998Z",
+      "lastSuccessfulRetrieval": "2026-12-03T17:51:46.998Z"
+    },
+    "make-variable-input-precedence": {
+      "attempts": 3,
+      "successes": 3,
+      "consecutiveSuccesses": 3,
+      "dimensions": {
+        "application": "demonstrated"
+      },
+      "lastFormat": "prediction",
+      "lastOutcome": "accurate",
+      "hintUsed": false,
+      "transferPassed": false,
+      "lastAttemptAt": "2026-12-03T20:20:17.942Z",
+      "lastSuccessfulRetrieval": "2026-12-03T20:20:17.942Z",
+      "reviewAfter": "2026-12-10T20:20:17.942Z"
+    },
+    "make-function-selection-review": {
+      "attempts": 4,
+      "successes": 3,
+      "consecutiveSuccesses": 3,
+      "dimensions": {
+        "recall": "needs-work",
+        "application": "demonstrated"
+      },
+      "lastFormat": "prediction",
+      "lastOutcome": "accurate",
+      "hintUsed": false,
+      "transferPassed": false,
+      "lastAttemptAt": "2026-12-03T22:59:00.475Z",
+      "reviewAfter": "2026-12-10T22:59:00.475Z",
+      "lastSuccessfulRetrieval": "2026-12-03T22:59:00.475Z"
+    },
+    "make-path-join-review": {
+      "attempts": 2,
+      "successes": 2,
+      "consecutiveSuccesses": 2,
+      "dimensions": {
+        "application": "demonstrated"
+      },
+      "lastFormat": "prediction",
+      "lastOutcome": "accurate",
+      "hintUsed": false,
+      "transferPassed": false,
+      "lastAttemptAt": "2026-12-03T19:37:08.408Z",
+      "lastSuccessfulRetrieval": "2026-12-03T19:37:08.408Z",
+      "reviewAfter": "2026-12-06T19:37:08.408Z"
+    },
+    "make-shell-brackets-review": {
+      "attempts": 1,
+      "successes": 1,
+      "consecutiveSuccesses": 1,
+      "dimensions": {
+        "application": "demonstrated"
+      },
+      "lastFormat": "prediction",
+      "lastOutcome": "accurate",
+      "hintUsed": false,
+      "transferPassed": false,
+      "lastAttemptAt": "2026-12-03T18:10:28.296Z",
+      "lastSuccessfulRetrieval": "2026-12-03T18:10:28.296Z",
+      "reviewAfter": "2026-12-04T18:10:28.296Z"
+    },
+    "make-recipe-separate-shells": {
+      "attempts": 3,
+      "successes": 2,
+      "consecutiveSuccesses": 2,
+      "dimensions": {
+        "application": "demonstrated",
+        "recall": "demonstrated"
+      },
+      "lastFormat": "free-recall",
+      "lastOutcome": "accurate",
+      "hintUsed": false,
+      "transferPassed": false,
+      "lastAttemptAt": "2026-12-03T19:41:31.913Z",
+      "reviewAfter": "2026-12-06T19:41:31.913Z",
+      "lastSuccessfulRetrieval": "2026-12-03T19:41:31.913Z"
+    },
+    "make-recipe-prefixes": {
+      "attempts": 3,
+      "successes": 3,
+      "consecutiveSuccesses": 3,
+      "dimensions": {
+        "application": "demonstrated",
+        "recall": "demonstrated"
+      },
+      "lastFormat": "free-recall",
+      "lastOutcome": "accurate",
+      "hintUsed": false,
+      "transferPassed": false,
+      "lastAttemptAt": "2026-12-03T20:23:46.815Z",
+      "lastSuccessfulRetrieval": "2026-12-03T20:23:46.815Z",
+      "reviewAfter": "2026-12-10T20:23:46.815Z"
+    },
+    "make-phony-target": {
+      "attempts": 1,
+      "successes": 1,
+      "consecutiveSuccesses": 1,
+      "dimensions": {
+        "application": "demonstrated"
+      },
+      "lastFormat": "prediction",
+      "lastOutcome": "accurate",
+      "hintUsed": false,
+      "transferPassed": false,
+      "lastAttemptAt": "2026-12-03T18:23:20.583Z",
+      "lastSuccessfulRetrieval": "2026-12-03T18:23:20.583Z",
+      "reviewAfter": "2026-12-04T18:23:20.583Z"
+    },
+    "make-standard-targets": {
+      "attempts": 1,
+      "successes": 1,
+      "consecutiveSuccesses": 1,
+      "dimensions": {
+        "recall": "demonstrated"
+      },
+      "lastFormat": "free-recall",
+      "lastOutcome": "accurate",
+      "hintUsed": false,
+      "transferPassed": false,
+      "lastAttemptAt": "2026-12-03T18:26:09.253Z",
+      "lastSuccessfulRetrieval": "2026-12-03T18:26:09.253Z",
+      "reviewAfter": "2026-12-04T18:26:09.253Z"
+    },
+    "make-independent-targets": {
+      "attempts": 1,
+      "successes": 1,
+      "consecutiveSuccesses": 1,
+      "dimensions": {
+        "application": "demonstrated"
+      },
+      "lastFormat": "prediction",
+      "lastOutcome": "accurate",
+      "hintUsed": false,
+      "transferPassed": false,
+      "lastAttemptAt": "2026-12-03T18:31:00.086Z",
+      "lastSuccessfulRetrieval": "2026-12-03T18:31:00.086Z",
+      "reviewAfter": "2026-12-04T18:31:00.086Z"
+    },
+    "shell-automation-source-review": {
+      "attempts": 1,
+      "successes": 1,
+      "consecutiveSuccesses": 1,
+      "dimensions": {
+        "recall": "demonstrated"
+      },
+      "lastFormat": "free-recall",
+      "lastOutcome": "accurate",
+      "hintUsed": false,
+      "transferPassed": false,
+      "lastAttemptAt": "2026-12-03T19:26:08.702Z",
+      "lastSuccessfulRetrieval": "2026-12-03T19:26:08.702Z",
+      "reviewAfter": "2026-12-04T19:26:08.702Z"
+    },
+    "make-shell-brackets-precedence-review": {
+      "attempts": 1,
+      "successes": 1,
+      "consecutiveSuccesses": 1,
+      "dimensions": {
+        "application": "demonstrated"
+      },
+      "lastFormat": "prediction",
+      "lastOutcome": "accurate",
+      "hintUsed": false,
+      "transferPassed": false,
+      "lastAttemptAt": "2026-12-03T19:39:13.440Z",
+      "lastSuccessfulRetrieval": "2026-12-03T19:39:13.440Z",
+      "reviewAfter": "2026-12-04T19:39:13.440Z"
+    },
+    "make-phony-standard-review": {
+      "attempts": 2,
+      "successes": 2,
+      "consecutiveSuccesses": 2,
+      "dimensions": {
+        "recall": "demonstrated"
+      },
+      "lastFormat": "free-recall",
+      "lastOutcome": "accurate",
+      "hintUsed": false,
+      "transferPassed": false,
+      "lastAttemptAt": "2026-12-03T20:26:37.327Z",
+      "lastSuccessfulRetrieval": "2026-12-03T20:26:37.327Z",
+      "reviewAfter": "2026-12-06T20:26:37.327Z"
+    },
+    "make-independent-default-review": {
+      "attempts": 1,
+      "successes": 1,
+      "consecutiveSuccesses": 1,
+      "dimensions": {
+        "application": "demonstrated"
+      },
+      "lastFormat": "prediction",
+      "lastOutcome": "accurate",
+      "hintUsed": false,
+      "transferPassed": false,
+      "lastAttemptAt": "2026-12-03T19:48:43.145Z",
+      "lastSuccessfulRetrieval": "2026-12-03T19:48:43.145Z",
+      "reviewAfter": "2026-12-04T19:48:43.145Z"
+    },
+    "make-include": {
+      "attempts": 2,
+      "successes": 2,
+      "consecutiveSuccesses": 2,
+      "dimensions": {
+        "application": "demonstrated"
+      },
+      "lastFormat": "prediction",
+      "lastOutcome": "accurate",
+      "hintUsed": false,
+      "transferPassed": false,
+      "lastAttemptAt": "2026-12-03T20:27:53.066Z",
+      "lastSuccessfulRetrieval": "2026-12-03T20:27:53.066Z",
+      "reviewAfter": "2026-12-06T20:27:53.066Z"
+    },
+    "make-ifeq": {
+      "attempts": 1,
+      "successes": 1,
+      "consecutiveSuccesses": 1,
+      "dimensions": {
+        "application": "demonstrated"
+      },
+      "lastFormat": "prediction",
+      "lastOutcome": "accurate",
+      "hintUsed": false,
+      "transferPassed": false,
+      "lastAttemptAt": "2026-12-03T19:53:50.806Z",
+      "lastSuccessfulRetrieval": "2026-12-03T19:53:50.806Z",
+      "reviewAfter": "2026-12-04T19:53:50.806Z"
+    },
+    "make-ifdef": {
+      "attempts": 1,
+      "successes": 1,
+      "consecutiveSuccesses": 1,
+      "dimensions": {
+        "application": "demonstrated"
+      },
+      "lastFormat": "prediction",
+      "lastOutcome": "accurate",
+      "hintUsed": false,
+      "transferPassed": false,
+      "lastAttemptAt": "2026-12-03T20:08:26.735Z",
+      "lastSuccessfulRetrieval": "2026-12-03T20:08:26.735Z",
+      "reviewAfter": "2026-12-04T20:08:26.735Z"
+    },
+    "make-shell-foundations-review": {
+      "attempts": 2,
+      "successes": 2,
+      "consecutiveSuccesses": 2,
+      "dimensions": {
+        "recall": "demonstrated"
+      },
+      "lastFormat": "free-recall",
+      "lastOutcome": "accurate",
+      "hintUsed": false,
+      "transferPassed": false,
+      "lastAttemptAt": "2026-12-03T22:51:43.577Z",
+      "lastSuccessfulRetrieval": "2026-12-03T22:51:43.577Z",
+      "reviewAfter": "2026-12-06T22:51:43.577Z"
+    },
+    "make-conditionals-review": {
+      "attempts": 2,
+      "successes": 2,
+      "consecutiveSuccesses": 2,
+      "dimensions": {
+        "application": "demonstrated"
+      },
+      "lastFormat": "prediction",
+      "lastOutcome": "accurate",
+      "hintUsed": false,
+      "transferPassed": false,
+      "lastAttemptAt": "2026-12-03T23:04:39.610Z",
+      "lastSuccessfulRetrieval": "2026-12-03T23:04:39.610Z",
+      "reviewAfter": "2026-12-06T23:04:39.610Z"
+    },
+    "systemd-daemon-oneshot": {
+      "attempts": 1,
+      "successes": 1,
+      "consecutiveSuccesses": 1,
+      "dimensions": {
+        "recall": "demonstrated"
+      },
+      "lastFormat": "free-recall",
+      "lastOutcome": "accurate",
+      "hintUsed": false,
+      "transferPassed": false,
+      "lastAttemptAt": "2026-12-03T22:35:10.331Z",
+      "lastSuccessfulRetrieval": "2026-12-03T22:35:10.332Z",
+      "reviewAfter": "2026-12-04T22:35:10.332Z"
+    },
+    "systemd-core-unit-types": {
+      "attempts": 1,
+      "successes": 1,
+      "consecutiveSuccesses": 1,
+      "dimensions": {
+        "recall": "demonstrated"
+      },
+      "lastFormat": "free-recall",
+      "lastOutcome": "accurate",
+      "hintUsed": false,
+      "transferPassed": false,
+      "lastAttemptAt": "2026-12-03T22:38:48.645Z",
+      "lastSuccessfulRetrieval": "2026-12-03T22:38:48.645Z",
+      "reviewAfter": "2026-12-04T22:38:48.645Z"
+    },
+    "systemd-enable-start": {
+      "attempts": 2,
+      "successes": 2,
+      "consecutiveSuccesses": 2,
+      "dimensions": {
+        "application": "demonstrated",
+        "recall": "demonstrated"
+      },
+      "lastFormat": "free-recall",
+      "lastOutcome": "accurate",
+      "hintUsed": false,
+      "transferPassed": false,
+      "lastAttemptAt": "2026-12-03T23:09:13.706Z",
+      "lastSuccessfulRetrieval": "2026-12-03T23:09:13.706Z",
+      "reviewAfter": "2026-12-06T23:09:13.706Z"
+    },
+    "systemd-timer-service-link": {
+      "attempts": 5,
+      "successes": 3,
+      "consecutiveSuccesses": 2,
+      "dimensions": {
+        "application": "demonstrated",
+        "recall": "demonstrated"
+      },
+      "lastFormat": "free-recall",
+      "lastOutcome": "accurate",
+      "hintUsed": false,
+      "transferPassed": false,
+      "lastAttemptAt": "2026-12-04T09:38:10.948Z",
+      "lastSuccessfulRetrieval": "2026-12-04T09:38:10.948Z",
+      "reviewAfter": "2026-12-07T09:38:10.948Z"
+    },
+    "systemd-oneshot-remain": {
+      "attempts": 4,
+      "successes": 3,
+      "consecutiveSuccesses": 2,
+      "dimensions": {
+        "application": "demonstrated",
+        "recall": "demonstrated"
+      },
+      "lastFormat": "prediction",
+      "lastOutcome": "accurate",
+      "hintUsed": false,
+      "transferPassed": false,
+      "lastAttemptAt": "2026-12-04T09:35:48.207Z",
+      "lastSuccessfulRetrieval": "2026-12-04T09:35:48.207Z",
+      "reviewAfter": "2026-12-07T09:35:48.207Z"
+    },
+    "systemd-other-unit-types": {
+      "attempts": 1,
+      "successes": 1,
+      "consecutiveSuccesses": 1,
+      "dimensions": {
+        "recall": "demonstrated"
+      },
+      "lastFormat": "free-recall",
+      "lastOutcome": "accurate",
+      "hintUsed": false,
+      "transferPassed": false,
+      "lastAttemptAt": "2026-12-03T22:49:46.454Z",
+      "lastSuccessfulRetrieval": "2026-12-03T22:49:46.454Z",
+      "reviewAfter": "2026-12-04T22:49:46.454Z"
+    },
+    "make-path-list-final-review": {
+      "attempts": 1,
+      "successes": 1,
+      "consecutiveSuccesses": 1,
+      "dimensions": {
+        "application": "demonstrated"
+      },
+      "lastFormat": "prediction",
+      "lastOutcome": "accurate",
+      "hintUsed": false,
+      "transferPassed": false,
+      "lastAttemptAt": "2026-12-03T23:00:01.831Z",
+      "lastSuccessfulRetrieval": "2026-12-03T23:00:01.831Z",
+      "reviewAfter": "2026-12-04T23:00:01.831Z"
+    },
+    "make-rules-final-review": {
+      "attempts": 1,
+      "successes": 1,
+      "consecutiveSuccesses": 1,
+      "dimensions": {
+        "recall": "demonstrated"
+      },
+      "lastFormat": "free-recall",
+      "lastOutcome": "accurate",
+      "hintUsed": false,
+      "transferPassed": false,
+      "lastAttemptAt": "2026-12-03T23:02:52.684Z",
+      "lastSuccessfulRetrieval": "2026-12-03T23:02:52.684Z",
+      "reviewAfter": "2026-12-04T23:02:52.684Z"
+    },
+    "systemd-foundations-final-review": {
+      "attempts": 1,
+      "successes": 1,
+      "consecutiveSuccesses": 1,
+      "dimensions": {
+        "recall": "demonstrated"
+      },
+      "lastFormat": "free-recall",
+      "lastOutcome": "accurate",
+      "hintUsed": false,
+      "transferPassed": false,
+      "lastAttemptAt": "2026-12-03T23:07:43.846Z",
+      "lastSuccessfulRetrieval": "2026-12-03T23:07:43.846Z",
+      "reviewAfter": "2026-12-04T23:07:43.846Z"
+    },
+    "systemd-final-unit-activation-review": {
+      "attempts": 1,
+      "successes": 0,
+      "consecutiveSuccesses": 0,
+      "dimensions": {
+        "recall": "needs-work"
+      },
+      "lastFormat": "free-recall",
+      "lastOutcome": "needs-repair",
+      "hintUsed": false,
+      "transferPassed": false,
+      "lastAttemptAt": "2026-12-03T23:20:25.545Z",
+      "reviewAfter": "2026-12-04T23:20:25.545Z"
+    },
+    "make-function-pipeline": {
+      "attempts": 1,
+      "successes": 0,
+      "consecutiveSuccesses": 0,
+      "dimensions": {
+        "application": "needs-work"
+      },
+      "lastFormat": "prediction",
+      "lastOutcome": "needs-repair",
+      "hintUsed": false,
+      "transferPassed": false,
+      "lastAttemptAt": "2026-12-04T09:41:49.272Z",
+      "reviewAfter": "2026-12-05T09:41:49.272Z"
+    }
+  },
+  "routeExtensions": [],
+  "currentStep": "Пользователь пропустил checkpoint 5qxay7IVtt0H6l72YeSD60WI о цепочке функций после объяснения. Не оценивать как успешный или неверный ответ; исправление цепочки пока не перепроверено.",
+  "nextStep": "Продолжить текущую защиту вопросом 6 по включениям/условиям на новом примере, без возвращения к пропущенному вопросу и без вводных о назначении Make.",
+  "lastCheckpoint": {
+    "outcome": "needs-repair",
+    "response": "SOURCES src/a.c src/b.c; OBJECTS build/a.o build/b.o src/notes.txt; NAMES a.o b.o notes.txt; COUNT 3",
+    "format": "prediction",
+    "assessedAt": "2026-12-04T09:41:49.272Z"
+  },
+  "createdAt": "2026-12-03T13:57:51.393Z",
+  "updatedAt": "2026-12-04T09:42:26.766Z",
+  "revision": 130
+}
