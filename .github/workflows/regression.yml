@@ -1,0 +1,30 @@
+name: Regression test
+on:
+  pull_request:
+    branches: ['main']
+jobs:
+  regression:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+      - name: Setup Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Install Dependencies
+        run: |
+          python -m pip install --upgrade pip
+          pip install ./lab6/backend pytest httpx
+      - name: Start test database
+        run: |
+          docker run -d --name lab7-test-db -e POSTGRES_USER=lab7 -e POSTGRES_PASSWORD=lab7 -e POSTGRES_DB=lab7_tests -p 5432:5432 postgres:17
+          for attempt in $(seq 1 30); do
+            if docker exec lab7-test-db pg_isready -U lab7 -d lab7_tests; then
+              exit 0
+            fi
+            sleep 1
+          done
+          exit 1
+      - name: Run Tests
+        run: DB_ADDR=127.0.0.1 DB_PORT=5432 DB_USER=lab7 DB_PASSWORD=lab7 DB_NAME=lab7_tests python -m pytest lab6/backend/tests/test_user.py
