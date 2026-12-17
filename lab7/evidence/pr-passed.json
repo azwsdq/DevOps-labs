@@ -1,0 +1,1 @@
+{"isDraft":false,"mergeStateStatus":"CLEAN","number":2,"state":"OPEN","statusCheckRollup":[{"__typename":"CheckRun","completedAt":"2026-12-17T13:04:04Z","conclusion":"SUCCESS","detailsUrl":"https://github.com/azwsdq/DevOps-labs/actions/runs/50059299683/job/154325594773","name":"regression","startedAt":"2026-12-17T13:03:42Z","status":"COMPLETED","workflowName":"Regression test"}]}
