@@ -25,6 +25,8 @@ docker rm -f lab7-test-db
 
 Запускать pytest после готовности PostgreSQL. Имена, пароль и база здесь относятся только к временному тестовому контейнеру.
 
+Корневой Dockerfile собирает backend из lab6/backend. Благодаря этому Build and Delivery использует только шаги входа и сборки/публикации из методички, без дополнительного checkout, head_sha и context. Запуск PostgreSQL в тестовых workflow сохранён по согласованию для существующих тестов ЛР6.
+
 ## Настройка Actions по методичке
 
 В Settings → Secrets and variables → Actions задать переменную `DOCKERHUB_USERNAME=azwsdq` и секрет `DOCKERHUB_TOKEN`. Защита `main` должна требовать успешный статус задания `regression` рабочего процесса `Regression test`.
